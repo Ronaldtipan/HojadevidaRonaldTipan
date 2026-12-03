@@ -50,7 +50,7 @@
   /* ---------- Portada automática (cuando un proyecto no tiene captura) ---------- */
   function portada(p) {
     var h = 0; for (var i = 0; i < p.id.length; i++) h = (h * 31 + p.id.charCodeAt(i)) >>> 0;
-    var acentos = ['#e0a36b', '#8fb0e0', '#7fd6ab', '#c4a3ff'];
+    var acentos = ['#e46bdf', '#9c9eff', '#c58bff', '#f29cee'];
     var ac = acentos[h % acentos.length];
     var palabras = p.nombre.split(' '), l1 = '', l2 = '';
     palabras.forEach(function (w) { if ((l1 + ' ' + w).trim().length <= 20 && !l2) l1 = (l1 + ' ' + w).trim(); else l2 = (l2 + ' ' + w).trim(); });
@@ -62,8 +62,8 @@
       if (k) nodos += '<line x1="' + x + '" y1="' + y + '" x2="' + (420 + ((h >> ((k - 1) * 3)) % 6) * 30) + '" y2="' + (y - 32) + '" stroke="' + ac + '" stroke-opacity=".25" stroke-width="2"/>';
     }
     return '<svg viewBox="0 0 640 400" role="img" aria-label="Portada del proyecto ' + esc(p.nombre) + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<defs><pattern id="g-' + p.id + '" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#24365a" stroke-width="1"/></pattern>' +
-      '<linearGradient id="d-' + p.id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13203a"/><stop offset="1" stop-color="#0b1322"/></linearGradient></defs>' +
+      '<defs><pattern id="g-' + p.id + '" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2a2858" stroke-width="1"/></pattern>' +
+      '<linearGradient id="d-' + p.id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1840"/><stop offset="1" stop-color="#07070f"/></linearGradient></defs>' +
       '<rect width="640" height="400" fill="url(#d-' + p.id + ')"/><rect width="640" height="400" fill="url(#g-' + p.id + ')" opacity=".6"/>' +
       '<g>' + nodos + '</g>' +
       '<text x="44" y="78" font-family="JetBrains Mono, monospace" font-size="22" fill="' + ac + '">// ' + esc((p.categorias[0] || '').toLowerCase()) + '</text>' +
