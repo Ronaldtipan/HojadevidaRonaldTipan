@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ronaldtipan.github.io/HojadevidaRonaldTipan/sitemap.xml
