@@ -9,8 +9,8 @@ Sitio estático (HTML, CSS y JavaScript sin frameworks) listo para GitHub Pages.
 - `css/estilos.css` · Estilos
 - `js/proyectos.js` · **Datos de los proyectos** (agrega trabajos aquí; hay una plantilla comentada)
 - `js/main.js` · Menú, tarjetas, filtros y enlaces de contacto
-- `img/` · Foto, imagen para redes y capturas de ArquiBot
-- `proyectos/arquibot/` · Demo de ArquiBot 3.0 (archivo original, sin cambios)
+- `img/` · Foto, imagen para redes y capturas de los proyectos
+- `proyectos/edutec/` · Demo de EduTec (plataforma con el tutor ArquiBot)
 
 ## Publicar en GitHub Pages
 1. Repositorio público: `HojadevidaRonaldTipan`.

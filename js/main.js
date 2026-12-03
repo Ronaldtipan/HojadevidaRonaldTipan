@@ -76,15 +76,20 @@
   var ICO_DEMO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>';
   var ICO_COD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>';
 
+  var ICO_GAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
+
   function tarjeta(p, nivel) {
     var h = nivel || 'h3';
-    var media = p.imagen
-      ? '<img src="' + esc(p.imagen) + '" alt="' + esc(p.alt || ('Captura de ' + p.nombre)) + '" width="640" height="400" loading="lazy" decoding="async">'
+    var caps = p.capturas || [];
+    var foto = p.imagen || (caps[0] && caps[0].src);
+    var media = foto
+      ? '<img src="' + esc(foto) + '" alt="' + esc(p.alt || (caps[0] && caps[0].texto) || ('Captura de ' + p.nombre)) + '" width="640" height="400" loading="lazy" decoding="async">'
       : portada(p);
     var botones = '';
     if (p.demo) botones += '<a class="btn btn--pri btn--sm" href="' + esc(p.demo) + '" target="_blank" rel="noopener">' + ICO_DEMO + 'Ver demo<span class="sr"> de ' + esc(p.nombre) + ' (se abre en una pestaña nueva)</span></a>';
+    if (caps.length) botones += '<button type="button" class="btn btn--sm" data-galeria="' + esc(p.id) + '" data-indice="0">' + ICO_GAL + 'Ver capturas (' + caps.length + ')<span class="sr"> de ' + esc(p.nombre) + '</span></button>';
     if (p.codigo) botones += '<a class="btn btn--sm" href="' + esc(p.codigo) + '" target="_blank" rel="noopener">' + ICO_COD + 'Ver código<span class="sr"> de ' + esc(p.nombre) + ' (se abre en una pestaña nueva)</span></a>';
-    return '<article class="proyecto' + (p.id === 'arquibot' ? ' proyecto--estrella' : '') + '" data-cats="' + esc(p.categorias.join('|')) + '">' +
+    return '<article class="proyecto' + (p.destacado && p === lista[0] ? ' proyecto--estrella' : '') + '" data-cats="' + esc(p.categorias.join('|')) + '">' +
       '<div class="proyecto__media">' + media + '</div>' +
       '<div class="proyecto__cuerpo">' +
         '<div class="proyecto__meta">' + p.categorias.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + (p.estado ? '<span class="est">' + esc(p.estado) + '</span>' : '') + '</div>' +
@@ -127,6 +132,50 @@
     }
     aplicar('Todos');
   }
+
+  /* ---------- Galería de capturas (ventana con anterior / siguiente) ---------- */
+  var gal = null, galFotos = [], galI = 0, galNombre = '';
+  function crearGaleria() {
+    gal = document.createElement('dialog');
+    gal.className = 'galeria';
+    gal.setAttribute('aria-labelledby', 'galTitulo');
+    gal.innerHTML =
+      '<div class="galeria__cab"><h2 id="galTitulo"></h2><span class="galeria__num" aria-live="polite"></span>' +
+      '<button type="button" class="galeria__btn" data-g="cerrar" aria-label="Cerrar galería"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>' +
+      '<figure class="galeria__fig"><img alt=""><figcaption></figcaption></figure>' +
+      '<div class="galeria__nav"><button type="button" class="btn btn--sm" data-g="ant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Anterior</button>' +
+      '<button type="button" class="btn btn--sm" data-g="sig">Siguiente<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>';
+    document.body.appendChild(gal);
+    gal.addEventListener('click', function (e) {
+      if (e.target === gal) return gal.close();
+      var b = e.target.closest('[data-g]'); if (!b) return;
+      var a = b.getAttribute('data-g');
+      if (a === 'cerrar') gal.close(); else mostrar(galI + (a === 'sig' ? 1 : -1));
+    });
+    gal.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') mostrar(galI + 1);
+      if (e.key === 'ArrowLeft') mostrar(galI - 1);
+    });
+  }
+  function mostrar(i) {
+    galI = (i + galFotos.length) % galFotos.length;
+    var f = galFotos[galI], img = $('img', gal);
+    img.src = f.src; img.alt = f.texto || ('Captura de ' + galNombre);
+    $('figcaption', gal).textContent = f.texto || '';
+    $('.galeria__num', gal).textContent = (galI + 1) + ' de ' + galFotos.length;
+    $$('.galeria__nav button', gal).forEach(function (b) { b.disabled = galFotos.length < 2; });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-galeria]'); if (!b) return;
+    var p = (window.PROYECTOS || []).filter(function (x) { return x.id === b.getAttribute('data-galeria'); })[0];
+    if (!p || !p.capturas || !p.capturas.length || typeof HTMLDialogElement !== 'function') return; // sin soporte: el enlace abre la imagen
+    e.preventDefault();
+    if (!gal) crearGaleria();
+    galFotos = p.capturas; galNombre = p.nombre;
+    $('#galTitulo', gal).textContent = p.nombre;
+    mostrar(+b.getAttribute('data-indice') || 0);
+    gal.showModal();
+  });
 
   /* ---------- Animación suave al aparecer (respeta "reducir movimiento") ---------- */
   var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

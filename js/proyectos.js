@@ -10,6 +10,11 @@
      proyecto y los colores del sitio (no uses imágenes de stock).
    - Los botones "Ver demo" y "Ver código" SOLO aparecen si pones un enlace.
    - Para ocultar un proyecto sin borrarlo, pon visible: false.
+   - GALERÍA: si llenas "capturas", la tarjeta muestra el botón
+     "Ver capturas" y se abre una galería para ver todas las imágenes.
+     Guarda las imágenes en img/proyectos/<id-del-proyecto>/ (mejor .webp
+     o .jpg, de unos 1200 px de ancho) y escribe su ruta exacta.
+     Ojo: GitHub distingue mayúsculas y minúsculas en los nombres.
 
    Categorías válidas (para los filtros):
      "Web", "Móvil", "Bases de datos", "Educativo / IA"
@@ -29,6 +34,10 @@
      alt: "Captura de la pantalla principal de Nombre del proyecto",
      demo: "",                             // https://... o "" si no hay
      codigo: "",                           // https://github.com/Ronaldtipan/... o ""
+     capturas: [                           // [] si no tienes capturas
+       { src: "img/proyectos/mi-proyecto/1.webp", texto: "Pantalla de inicio" },
+       { src: "img/proyectos/mi-proyecto/2.webp", texto: "Formulario de registro" }
+     ],
      destacado: false,
      visible: true
    },
@@ -36,32 +45,49 @@
 
 window.PROYECTOS = [
   {
-    id: "arquibot",
-    nombre: "ArquiBot 3.0",
-    descripcion: "Tutor web interactivo para aprender Arquitectura Computacional desde cero, con lecciones, simuladores, explorador 3D, quizzes y un chat tutor.",
+    id: "edutec",
+    nombre: "EduTec",
+    descripcion: "Plataforma web interactiva para aprender Arquitectura Computacional desde cero, con lecciones, simuladores, explorador 3D, quizzes y el tutor ArquiBot.",
     categorias: ["Educativo / IA", "Web"],
     rol: "Diseño UX y desarrollo completo",
     tecnologias: ["JavaScript", "HTML", "CSS", "Three.js", "SVG", "localStorage"],
     estado: "Proyecto propio",
-    imagen: "img/arquibot/captura-inicio.webp",
-    alt: "Panel de inicio de ArquiBot 3.0 con nivel, racha, insignias y progreso por módulo",
-    demo: "proyectos/arquibot/index.html",
+    imagen: "img/edutec/captura-inicio.webp",
+    alt: "Panel de inicio de EduTec con nivel, racha, insignias y progreso por módulo",
+    demo: "proyectos/edutec/index.html",
     codigo: "",
+    capturas: [
+      { src: "img/edutec/captura-inicio.webp", texto: "Panel de inicio con progreso, nivel, racha e insignias" },
+      { src: "img/edutec/captura-mini-cpu.webp", texto: "Mini CPU: el ciclo de instrucción paso a paso" },
+      { src: "img/edutec/captura-compuertas.webp", texto: "Laboratorio de compuertas lógicas (tema oscuro)" },
+      { src: "img/edutec/captura-leccion.webp", texto: "Lección con diagrama y el chat tutor ArquiBot" }
+    ],
     destacado: true,
     visible: true
   },
   {
     id: "sistema-enfermeria",
     nombre: "Sistema de enfermería ISTPET",
-    descripcion: "Sistema web de agendamiento de citas médicas con roles de administrador, doctor y estudiante, detección de choques de horario y control del horario institucional.",
+    descripcion: "Sistema web de agendamiento de citas médicas con roles de administrador, doctor, estudiante y enfermería: agenda por turnos, historial médico, carga laboral e inventario de farmacia.",
     categorias: ["Web", "Bases de datos"],
     rol: "Desarrollo y documentación (proyecto PAIT en dupla)",
     tecnologias: ["PHP", "MySQL", "CSS", "SMTP"],
     estado: "Académico",
-    imagen: "",
-    alt: "",
-    demo: "",
+    imagen: "img/proyectos/sistema-enfermeria/1.webp",
+    alt: "Página de inicio del sistema de agendamiento de citas médicas del ISTPET",
+    demo: "",          // pon aquí la dirección de tu sitio en Hostinger
     codigo: "",
+    capturas: [
+      { src: "img/proyectos/sistema-enfermeria/1.webp", texto: "Página de inicio del sistema" },
+      { src: "img/proyectos/sistema-enfermeria/2.webp", texto: "Estudiante: solicitar una cita eligiendo malestar y turno" },
+      { src: "img/proyectos/sistema-enfermeria/3.webp", texto: "Estudiante: historial de citas con diagnóstico y comprobante" },
+      { src: "img/proyectos/sistema-enfermeria/4.webp", texto: "Doctor: resumen del día y agenda" },
+      { src: "img/proyectos/sistema-enfermeria/5.webp", texto: "Doctor: citas por aceptar, reagendar o atender" },
+      { src: "img/proyectos/sistema-enfermeria/6.webp", texto: "Administrador: calendario mensual de citas" },
+      { src: "img/proyectos/sistema-enfermeria/7.webp", texto: "Administrador: carga laboral de los doctores con recomendaciones" },
+      { src: "img/proyectos/sistema-enfermeria/8.webp", texto: "Enfermería: inventario, stock bajo y lotes por vencer" },
+      { src: "img/proyectos/sistema-enfermeria/9.webp", texto: "Enfermería: catálogo de productos y stock" }
+    ],
     destacado: true,
     visible: true
   },

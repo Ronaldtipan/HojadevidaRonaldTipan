@@ -268,3 +268,18 @@ ul{margin:0;padding:0}
 .datos b{color:var(--tx);display:block;font-size:.85rem;font-family:var(--f-mono);font-weight:500}
 .caso h4{font-family:var(--f-tit);font-size:1.1rem;margin:0 0 14px}
 .subtitulo{margin-top:8px}
+
+/* ---------- Galería de capturas ---------- */
+.galeria{width:min(1100px,94vw);max-height:94vh;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg-2);color:var(--tx);overflow:auto}
+.galeria::backdrop{background:rgba(5,10,20,.82)}
+.galeria__cab{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.galeria__cab h2{font-size:1.15rem;margin:0;flex:1}
+.galeria__num{font:500 .88rem var(--f-mono);color:var(--tx-2)}
+.galeria__btn{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;display:grid;place-items:center}
+.galeria__btn svg{width:20px;height:20px}
+.galeria__fig{margin:0;padding:16px 18px 0}
+.galeria__fig img{width:100%;max-height:68vh;object-fit:contain;border-radius:12px;background:var(--bg)}
+.galeria__fig figcaption{color:var(--tx-2);font-size:.95rem;margin-top:10px}
+.galeria__nav{display:flex;justify-content:space-between;gap:12px;padding:14px 18px 18px}
+.galeria__nav .btn:disabled{opacity:.45;cursor:default;transform:none}
+.proyecto .acciones button{font-family:inherit}
